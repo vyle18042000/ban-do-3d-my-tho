@@ -223,19 +223,11 @@ function diLac(){
 }
 
 // 4. Phật A Di Đà đứng (Công viên Vĩnh Tràng): tổng cao ~18.5m (bệ sen bát giác 6.5m + tượng 12m) + sân tròn đài nước phía Nam
-function aDiDa(){
+function aDiDaBase(){
   const g=tools(),s='#faf6ec';
   g.lathe(0,0,[[15.0,0],[15.0,.14],[0,.14]],'#dcd7cb',24,1,18);
   g.steps(10.5,.14,.85,'#c8c4b8',3,18);
   g.lathe(0,0,[[5.4,.95],[5.4,1.6],[4.4,1.9],[4.2,5.6],[4.9,6.0],[0,6.0]],'#dfd9ca',8,1,12);
-  for(let i=0;i<14;i++){const a=i*.4488;g.ball(Math.cos(a)*3.1,Math.sin(a)*3.1,6.55,1.0,1.0,.82,'#f2cdc4',0,1)}
-  g.lathe(0,0,[[2.35,6.7],[2.05,7.2],[1.75,10.2],[2.0,13.5],[2.15,15.6],[1.85,16.6],[.62,17.2],[.58,17.7]],s,14,.78);
-  g.ball(0,0,18.45,.95,.92,1.18,s,0,2);
-  g.ball(-.1,0,19.45,.56,.54,.54,'#323c52',0,1);
-  g.ball(-.14,0,18.95,.92,.92,.78,'#323c52',0,1);
-  g.box(.95,-1.7,14.8,.8,.8,2.8,s,0,{dx:.35});g.box(1.75,-1.7,16.3,.52,.5,1.45,s);
-  g.box(.6,1.85,12.8,.88,.82,4.0,s);g.box(1.5,1.75,10.8,1.6,.55,.46,s);
-  for(const i of[-.45,0,.45])g.box(1.58,i,9.2,.12,.14,6.4,'#e6e0d2');
   // Sân tròn & đài phun nước nhỏ Công viên Vĩnh Tràng phía Nam (x=+36)
   g.lathe(36,0,[[11.5,0],[11.5,.14],[0,.14]],'#d8d3c6',24,1,18);
   g.lathe(36,0,[[6.5,.14],[6.5,.55],[6.0,.55],[6.0,.28],[0,.28]],'#ebe6da',20,1,12);
@@ -244,7 +236,7 @@ function aDiDa(){
 }
 
 // 5. Phật Thích Ca Nhập Niết Bàn dài 32m, cao 10m (Chùa Vĩnh Tràng) — chuẩn sắc nét không méo, kèm bệ đá bazan chữ vàng & Trai đường mái nâu sẫm
-function nietBan(){
+function nietBanBase(){
   const g=tools(),s='#f8f2e6',d='#e9dfc9';
   // Sân lát đá rộng phía trước
   g.box(5,0,.1,14,38,.2,'#d8d4c8',18);
@@ -255,6 +247,24 @@ function nietBan(){
   for(let y=-14;y<=14;y+=4.6){
     g.ball(3.9,y,.95,.95,1.25,.95,y%2?'#c92e6f':'#3b7a38',0,1,.12);
   }
+  return g.done();
+}
+
+// bản khối đơn giản hiện trước khi tải xong mô hình nặn (public/models/aDiDa.glb, nietBan.glb)
+function aDiDa(){
+  const g=tools(),s='#faf6ec';
+  for(let i=0;i<14;i++){const a=i*.4488;g.ball(Math.cos(a)*3.1,Math.sin(a)*3.1,6.55,1.0,1.0,.82,'#f2cdc4',0,1)}
+  g.lathe(0,0,[[2.35,6.7],[2.05,7.2],[1.75,10.2],[2.0,13.5],[2.15,15.6],[1.85,16.6],[.62,17.2],[.58,17.7]],s,14,.78);
+  g.ball(0,0,18.45,.95,.92,1.18,s,0,2);
+  g.ball(-.1,0,19.45,.56,.54,.54,'#323c52',0,1);
+  g.ball(-.14,0,18.95,.92,.92,.78,'#323c52',0,1);
+  g.box(.95,-1.7,14.8,.8,.8,2.8,s,0,{dx:.35});g.box(1.75,-1.7,16.3,.52,.5,1.45,s);
+  g.box(.6,1.85,12.8,.88,.82,4.0,s);g.box(1.5,1.75,10.8,1.6,.55,.46,s);
+  for(const i of[-.45,0,.45])g.box(1.58,i,9.2,.12,.14,6.4,'#e6e0d2');
+  return g.done();
+}
+function nietBan(){
+  const g=tools(),s='#f8f2e6',d='#e9dfc9';
   // Gối sen & tượng Phật nằm dài 32m, cao tổng 10m (đầu bên -Y, chân bên +Y)
   g.box(0,-13.8,4.05,4.2,5.0,1.5,'#c96248');
   g.ball(0,-13.5,6.7,2.05,2.35,2.15,s,0,2);
@@ -486,15 +496,10 @@ function nhaThoSan(){
   g.lathe(jx,jy,[[.55,3.06],[.42,4.4],[.52,5.4],[.22,5.8],[.34,6.25],[0,6.55]],'#f8f7f2',10);
   for(const s of[-1,1])g.ball(jx+1.4,jy+s*1.5,.75,.55,.55,.55,s>0?'#d43a7a':'#377a38',0,1);
 
-  // (c) Đài Đức Mẹ mái nhọn lớn sân Nam (ảnh thực tế góc dưới trái)
-  const sx=4.5,sy=16.5;
-  g.box(sx,sy,.6,7.5,8.5,1.2,'#d4d0c5',18);
-  g.box(sx-2.4,sy,4.2,2.2,8.2,6.2,YEL,11);
-  g.pointedArch(sx-1.25,sy,1.2,4.2,6.8,'#4f3428',false,0);
-  g.lathe(sx-.8,sy,[[.42,1.9],[.34,3.6],[.26,4.5],[0,4.85]],'#f6f4ee',10);
-  g.box(sx-.8,sy,1.5,1.8,3.6,.7,'#3a82b5',0);
-  for(const s of[-1,1])g.box(sx+2.8,sy+s*3.6,3.8,.42,.42,5.6,'#3a8248');
-  g.gable(sx,sy,6.8,8.4,9.8,3.8,TR,YEL,12,11);
+  // (c) Đài Đức Mẹ: gắn mặt tây dãy Tòa Giám mục, bản xa cho tới khi tải xong public/models/nhaThoSan.glb (tools/blender/san_nha_tho.py)
+  const sx=-16.5,sy=-35.2;
+  g.box(sx+1.9,sy,1,4.4,10.5,2,'#c3a08c',18);
+  g.gable(sx+3,sy,4.7,7,17.6,7.6,TR,YEL,12,11);
   return g.done();
 }
 
@@ -1025,32 +1030,7 @@ function khuHanhChinh304(){
     g.box(x,ny-9.55,6.8,2.4,.18,2.4,GL,4);
   }
 
-  // (c) Tỉnh Ủy Đồng Tháp (lx=+111.5, ly=-31, 68m x 35m 3 tầng hình khung sân trong đối xứng hướng ra Đường 30/4!)
-  const tx=111.5,ty=-31;
-  g.box(tx,ty,.4,70,37,.8,'#d4d0c5',18);
-  // 4 cánh bao quanh sân vườn giữa trời
-  g.box(tx,ty-13.5,7.2,68,9.0,13.6,TR,12);
-  g.box(tx,ty+13.5,7.2,68,9.0,13.6,TR,12);
-  g.box(tx-29.5,ty,7.2,9.0,19.0,13.6,TR,12);
-  g.box(tx+29.5,ty,7.2,9.0,19.0,13.6,TR,12);
-  g.box(tx,ty,.55,48,16,.35,'#4c8246',0);
-  // Mái 4 cánh xám nâu-đỏ thanh lịch
-  g.hip(tx,ty-13.5,14.0,70,10.5,2.8,SL,15,.84);
-  g.hip(tx,ty+13.5,14.0,70,10.5,2.8,SL,15,.84);
-  g.hip(tx-29.5,ty,14.0,10.5,24,2.8,SL,15,.62);
-  g.hip(tx+29.5,ty,14.0,10.5,24,2.8,SL,15,.62);
-  // Hàng cột mặt tiền Nam (hướng Đường 30/4) & sảnh đón
-  for(let x=tx-28;x<=tx+28;x+=5.6){
-    g.box(x,ty-18.1,7.2,.65,.65,13.2,TR,12);
-    if(x<tx+28){
-      g.box(x+2.8,ty-17.8,3.2,3.4,.2,3.0,GL,4);
-      g.box(x+2.8,ty-17.8,7.4,3.4,.2,3.0,GL,4);
-      g.box(x+2.8,ty-17.8,11.4,3.4,.2,2.8,GL,4);
-    }
-  }
-  g.box(tx,ty-20.5,4.8,16,5.2,.65,TR,12);
-  for(const x of[tx-6.8,tx+6.8])g.box(x,ty-22.5,2.4,.6,.6,4.6,TR,12);
-
+  // (c) Trụ sở Tỉnh ủy trên đường 30/4: mô hình riêng public/models/tinhUy.glb (tools/blender/tinh_uy.py)
   // (d) Văn phòng Tỉnh Ủy phía Bắc Tỉnh Ủy (2 khối mái ngói đỏ chữ thập & chữ nhật khớp ảnh vệ tinh!)
   g.box(71,36,4.8,22,28,9.6,TR,12);
   g.hip(71,36,9.6,24,30,3.4,RF,15,.45);
@@ -1192,7 +1172,9 @@ export const LANDMARKS=[
   ['mauThan',mauThan,109.4,762,-1.5,38],
   ['diLacBase',diLacBase,1432,858,-1.571,48],
   ['diLac',diLac,1432,858,-1.571,48],
+  ['aDiDaBase',aDiDaBase,1460,766,-1.62,62],
   ['aDiDa',aDiDa,1460,766,-1.62,62],
+  ['nietBanBase',nietBanBase,1472,952.3,-1.655,52],
   ['nietBan',nietBan,1472,952.3,-1.655,52],
   ['vinhTrangRear',vinhTrangRear,1486,871,-1.651,98],
   ['vinhTrang',vinhTrang,1486,871,-1.651,98],

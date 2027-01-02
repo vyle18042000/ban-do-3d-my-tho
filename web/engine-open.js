@@ -36,7 +36,7 @@ function style(P){
  sky:skyOf(P),light:lightOf(P),
  layers:[{id:'bg',type:'background',paint:{'background-color':P.bg}},
   {id:'land',type:'fill',source:'base','source-layer':'land',paint:{'fill-color':['match',['get','class'],...['tree','farm','park','cemetery','civic'].flatMap(k=>[k,land(k)]),P.built],'fill-antialias':false}},
-  {id:'ground',type:'raster',source:'ground',paint:{'raster-opacity':['interpolate',['linear'],['zoom'],15.2,.92,18.2,.52],'raster-brightness-max':.22+.78*P.day,'raster-saturation':-.16*(1-P.day),'raster-hue-rotate':P.gold*-6,'raster-fade-duration':0}},
+  {id:'ground',type:'raster',source:'ground',paint:{'raster-opacity':['interpolate',['linear'],['zoom'],15.2,.92,18.2,.52],'raster-brightness-max':(.22+.78*P.day)*P.dat,'raster-saturation':-.16*(1-P.day),'raster-hue-rotate':P.gold*-6,'raster-fade-duration':0}},
   {id:'wl',type:'line',source:'base','source-layer':'waterline',paint:{'line-color':P.wl,'line-width':W(.6,2.2,12)}},
   {id:'water',type:'fill',source:'base','source-layer':'water',paint:{'fill-color':P.water}},
   {id:'mask',type:'fill',source:'mask',maxzoom:15.2,paint:{'fill-color':P.mask,'fill-opacity':.50}},

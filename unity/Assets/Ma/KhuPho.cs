@@ -38,6 +38,21 @@ public class KhuPho{
   public string Ten(Vector2 p){string t="";float m=14;foreach(var d in duong){if(string.IsNullOrEmpty(d.t))continue;for(int i=0;i+3<d.p.Length;i+=2){Vector2 a=new(d.p[i],d.p[i+1]),v=new Vector2(d.p[i+2],d.p[i+3])-a;float k=Mathf.Clamp01(Vector2.Dot(p-a,v)/Mathf.Max(v.sqrMagnitude,.01f)),q=(a+v*k-p).magnitude;if(q<m){m=q;t=d.t;}}}return t;}
   /// Góc lệch giữa hướng xe và tim đường gần nhất (rad); chỉ trả về khi xe đang chạy gần như dọc đường
   public bool Huong(Vector2 p,float h,out float lech){float m=7;lech=0;bool co=false;Vector2 d=new(Mathf.Cos(h),Mathf.Sin(h));foreach(var r in duong)for(int i=0;i+3<r.p.Length;i+=2){Vector2 a=new(r.p[i],r.p[i+1]);if(Mathf.Abs(a.x-p.x)>90||Mathf.Abs(a.y-p.y)>90)continue;Vector2 v=new Vector2(r.p[i+2],r.p[i+3])-a;float l=v.sqrMagnitude;if(l<.01f)continue;float q=(a+v*Mathf.Clamp01(Vector2.Dot(p-a,v)/l)-p).magnitude;if(q>=m||q>r.w/2+1)continue;v/=Mathf.Sqrt(l);if(Vector2.Dot(v,d)<0)v=-v;if(Vector2.Dot(v,d)<.82f)continue;m=q;co=true;lech=Mathf.Asin(Mathf.Clamp(d.x*v.y-d.y*v.x,-1,1));}return co;}
+  /// Chỗ này có vướng tường, bờ nước, thân cây trong bán kính r không
+  public bool Vuong(Vector2 p,float r){var q=p;return Day(ref q,r)!=Vector2.zero;}
+  /// Từ a tới b có đi thẳng được không (không xuyên nhà, không băng qua kênh, thành cầu, rào)
+  public bool Thong(Vector2 a,Vector2 b){float z=Cao(a.x,a.y),L=(b-a).magnitude;int n=Mathf.CeilToInt(L/4);for(int s=0;s<=n;s++){var p=Vector2.Lerp(a,b,n>0?s/(float)n:0);if(!luoi.TryGetValue(K(F(p.x),F(p.y)),out var l))continue;foreach(int i in l){int loai=(int)va[i+4];if(loai==1&&z>1||loai==2&&z<1||loai==0&&z>2)continue;Vector2 c=new(va[i],va[i+1]),d=new Vector2(va[i+2],va[i+3])-c,e=b-a;float w=e.x*d.y-e.y*d.x;if(Mathf.Abs(w)<1e-5f)continue;Vector2 q=c-a;float t=(q.x*d.y-q.y*d.x)/w,u=(q.x*e.y-q.y*e.x)/w;if(t>=0&&t<=1&&u>=0&&u<=1)return false;}}return true;}
+  void Bam(Vector2 p,out int e,out float s){float m=1e9f;e=0;s=0;for(int j=0;j<duong.Length;j++){var d=duong[j];if(d.c>7)continue;for(int i=1;i<d.s.Length;i++){Vector2 a=new(d.p[i*2-2],d.p[i*2-1]),v=new Vector2(d.p[i*2],d.p[i*2+1])-a;float t=Mathf.Clamp01(Vector2.Dot(p-a,v)/Mathf.Max(v.sqrMagnitude,.01f)),q=(a+v*t-p).sqrMagnitude;if(q<m){m=q;e=j;s=d.s[i-1]+(d.s[i]-d.s[i-1])*t;}}}}
+  /// Đường ngắn nhất theo mạng đường (đường một chiều đi ngược bị tính thêm); trả về độ dài mét và các điểm đi qua
+  public float Tuyen(Vector2 a,Vector2 b,List<Vector2> ra=null){Bam(a,out int ea,out float sa);Bam(b,out int eb,out float sb);var A=duong[ea];var B=duong[eb];
+    if(ea==eb){ra?.Add(Tai(A,sa,out _));if(ra!=null)Doan(A,sa,sb,ra);return Mathf.Abs(sa-sb);}
+    var D=new Dictionary<int,float>{[A.a]=sa};D[A.b]=A.a==A.b?Mathf.Min(sa,A.dai-sa):A.dai-sa;var T=new Dictionary<int,(int n,int e)>();var mo=new List<int>(D.Keys);var xong=new HashSet<int>();float tot=1e9f;int dich=-1;
+    while(mo.Count>0){int u=mo[0];foreach(int q in mo)if(D[q]<D[u])u=q;mo.Remove(u);float g=D[u];if(g>=tot)break;xong.Add(u);if(u==B.a&&g+sb<tot){tot=g+sb;dich=u;}if(u==B.b&&g+B.dai-sb<tot){tot=g+B.dai-sb;dich=u;}
+      foreach(int e in nut[u]){var d=duong[e];if(d.c>7)continue;int w=d.a==u?d.b:d.a;if(xong.Contains(w))continue;bool thuan=(d.f&24)==0||(d.f&(d.a==u?8:16))!=0;float q=g+d.dai*(thuan?1:1.4f);if(!D.TryGetValue(w,out float cu)||q<cu){D[w]=q;T[w]=(u,e);if(!mo.Contains(w))mo.Add(w);}}}
+    if(dich<0)return(a-b).magnitude*1.5f;
+    if(ra!=null){var l=new List<(int n,int e)>();int u=dich;while(T.TryGetValue(u,out var q)){l.Add((u,q.e));u=q.n;}l.Reverse();ra.Add(Tai(A,sa,out _));Doan(A,sa,u==A.a&&(u!=A.b||sa<A.dai/2)?0:A.dai,ra);foreach(var(n,e)in l){var d=duong[e];bool xuoi=d.b==n;Doan(d,xuoi?0:d.dai,xuoi?d.dai:0,ra);}Doan(B,dich==B.a?0:B.dai,sb,ra);}
+    return tot;}
+  static void Doan(Duong d,float s,float t,List<Vector2> ra){float l=Mathf.Abs(t-s);int n=Mathf.Max(1,Mathf.CeilToInt(l/3));for(int i=1;i<=n;i++)ra.Add(Tai(d,Mathf.Lerp(s,t,i/(float)n),out _));}
   public static Vector3 U(Vector2 p,float z)=>new(p.x,z,p.y);
   public static Quaternion Q(float h)=>Quaternion.Euler(0,-h*Mathf.Rad2Deg,0);
 }

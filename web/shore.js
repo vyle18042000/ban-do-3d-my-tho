@@ -19,12 +19,19 @@ export function rails(water,{E,P,RW}){
   // pave: [x,y,hướng vào đất] mỗi 2 m, để lát gạch từ lan can tới đường
   return{pave,rail:out.map(q=>{const o=[q[0]];for(let i=1;i<q.length-1;i++){const a=o[o.length-1],b=q[i],c=q[i+1],d=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/(Math.hypot(c[0]-a[0],c[1]-a[1])||1);if(d>.12||Math.hypot(c[0]-a[0],c[1]-a[1])>40)o.push(b)}o.push(q[q.length-1]);return o.flatMap(([x,y])=>[Math.round(x*10),Math.round(y*10)])})};
 }
-const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255),BE='#5fa9a6',STEEL=hex('#74bcb8'),CURB=hex('#b9b4a9');
-// bệ bê tông thấp, trụ thép cách 3,2 m, hai ống ngang, sơn xanh ngọc như bờ kè đường Trưng Trắc (tối ưu nhẹ 55% đa giác)
+const TR=[.90,.90,.87],DA=[.66,.66,.65],INOX=[.70,.73,.75],XANH=[.36,.66,.83],BE=[.60,.60,.58];
+// Hai kiểu lan can theo ảnh tự do trên Wikimedia Commons (kích thước là ước lượng từ ảnh, chưa đo tại chỗ):
+// - bờ kè Bảo Định (157879366, CC0, 2024): bệ đá thấp, trụ bê tông trắng vuông có mũ chóp và hai khối vai, giữa là ống inox bốn thanh ngang, hai thanh đứng
+// - hồ Giếng Nước (157876610, CC0, 2022): trụ đá xám to có mũ hai tầng, giữa là ống thép sơn xanh da trời hai thanh ngang
+const GN=(x,y)=>x>-260&&x<220&&y>-60&&y<720;
 export function rail(k,q){for(let i=0;i+3<q.length;i+=2){
-  const x=q[i]/10,y=q[i+1]/10,X=q[i+2]/10-x,Y=q[i+3]/10-y,l=Math.hypot(X,Y);if(l<.2)continue;const u=X/l,v=Y/l,at=(s,z,o)=>[x+u*s-v*o,y+v*s+u*o,z];
-  for(const o of[-.14,.14])k.quad(at(0,0,o),at(l,0,o),at(l,.24,o),at(0,.24,o),CURB);
-  k.quad(at(0,.24,-.14),at(l,.24,-.14),at(l,.24,.14),at(0,.24,.14),CURB);
-  const n=Math.max(1,Math.round(l/3.2));for(let j=0;j<=(i+5<q.length?n-1:n);j++){const[a,b]=at(j*l/n,0,0);k.box(a,b,.64,.10,.10,.88,BE)}
-  for(const z of[.62,1.05]){for(const o of[-.03,.03])k.quad(at(0,z-.03,o),at(l,z-.03,o),at(l,z+.03,o),at(0,z+.03,o),STEEL);k.quad(at(0,z+.03,-.03),at(l,z+.03,-.03),at(l,z+.03,.03),at(0,z+.03,.03),STEEL)}
+  const x=q[i]/10,y=q[i+1]/10,X=q[i+2]/10-x,Y=q[i+3]/10-y,l=Math.hypot(X,Y);if(l<.2)continue;const u=X/l,v=Y/l,at=(s,z,o)=>[x+u*s-v*o,y+v*s+u*o,z],g=GN(x,y);
+  const hop=(s,w,d,a,b,c,w1=w,d1=d)=>{const A=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([p,o])=>at(s+p/2,a,o/2)),B=[[-w1,-d1],[w1,-d1],[w1,d1],[-w1,d1]].map(([p,o])=>at(s+p/2,b,o/2));for(let j=0;j<4;j++){const n=(j+1)%4;k.quad(A[j],A[n],B[n],B[j],c)}if(w1>.02)k.quad(B[0],B[1],B[2],B[3],c)};
+  const ngang=(a,b,z,r,c)=>{for(const[o,e]of[[-r,0],[0,r],[r,0],[0,-r]]){const f=o?0:e;k.quad(at(a,z-(o?r*.7:-f),o?o:-r*.7),at(b,z-(o?r*.7:-f),o?o:-r*.7),at(b,z+(o?r*.7:f),o?o:r*.7),at(a,z+(o?r*.7:f),o?o:r*.7),c)}},dung=(s,a,b,r,c)=>hop(s,r*2,r*2,a,b,c);
+  const be=g?.12:.16;for(const o of[-.15,.15])k.quad(at(0,0,o),at(l,0,o),at(l,be,o),at(0,be,o),BE);k.quad(at(0,be,-.15),at(l,be,-.15),at(l,be,.15),at(0,be,.15),BE);
+  const n=Math.max(1,Math.round(l/(g?3.4:2.9))),cuoi=i+5<q.length?n-1:n,b=l/n;
+  for(let j=0;j<=cuoi;j++){const s=j*b;if(g){hop(s,.42,.42,be,.84,DA);hop(s,.50,.50,.84,.89,DA);hop(s,.62,.62,.89,1,DA);hop(s,.5,.5,1,1.05,DA,.34,.34)}else{hop(s,.24,.24,be,1.16,TR);hop(s,.29,.29,1.16,1.21,TR);hop(s,.29,.29,1.21,1.29,TR,.01,.01)}}
+  for(let j=0;j<n;j++){const a=j*b+(g?.21:.12),c=(j+1)*b-(g?.21:.12),w=c-a;if(w<.3)continue;
+    if(g){for(const z of[.42,.82])ngang(a,c,z,.03,XANH);for(const t of[.28,.72])dung(a+w*t,be,.95,.05,XANH)}
+    else{for(const s of[a+.07,c-.07])hop(s,.14,.2,be,.40,TR);ngang(a+.1,c-.1,1.08,.028,INOX);for(const z of[.84,.60,.36])ngang(a+.1,c-.1,z,.02,INOX);for(const s of[a+.1,c-.1])dung(s,be,1.08,.026,INOX);for(const t of[.36,.64])dung(a+w*t,be,1.06,.02,INOX)}}
 }}

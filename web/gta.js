@@ -65,12 +65,13 @@ export function createGta(c){
   const CHUYEN=5,xa=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   function khachMoi(me){const d=(ca.n?shop(me,90,320):shop(me,40,140))||shop(me,30,1500);if(!d){ca=null;return say('Quanh đây chưa có khách. Chạy ra phố đông hơn rồi thử lại.')}
     const g=road(d.x,d.y,d.z),a=g?.a??0,w=g?c.net().RW[g.e]/2+.9:3,o=[1,-1].map(k=>({x:d.x-Math.sin(a)*w*k,y:d.y+Math.cos(a)*w*k,h:Math.atan2(-Math.cos(a)*k,Math.sin(a)*k)}));const p=o.find(q=>!push(q.x,q.y,.4,true))||o[0];
-    ca.pha='don';ca.d=d;ca.khach={...p,z:d.z+.1,mk:Math.random(),ph:0,pose:0,vis:1,on:true,xanh:false};ca.gio+=12+xa(d,me)*.2;say('Khách đang đợi ở '+d.ten+'. Chạy tới đón nhé!',5)}
+    ca.pha='don';ca.d=d;ca.khach={...p,z:d.z+.1,mk:Math.random(),ph:0,pose:0,vis:1,on:true,xanh:false};ca.gio+=12+Math.max(xa(d,me),c.dai(me,d))*.2;say('Khách đang đợi ở '+d.ten+'. Chạy tới đón nhé!',5)}
   function cho(me){if(ca&&!ca.het){ca=null;return say('Đã nghỉ ca.',2.5)}job=null;ca={n:0,gio:14,tien:0,va:0,vaT:0};if(me.walk)say('Lên xe trước đã.');khachMoi(me)}
   function het(xong){ca={het:true,xong,n:ca.n,tien:ca.tien,va:ca.va,gio:Math.ceil(Math.max(0,ca.gio)),sao:xong?ca.va<3?3:ca.va<7?2:1:0};msgT=0;msg=''}
   function va(l){if(!ca||ca.het||l<4||ca.vaT>0)return;ca.va++;ca.vaT=1.2;ca.gio-=2;say('Va quẹt, mất 2 giây.',1.6)}
-  function chay(me,dt){if(!ca||ca.het)return;ca.vaT-=dt;if((ca.gio-=dt)<=0)return het(false);const t=xa(ca.d,me);if(me.walk||t>8||Math.abs(me.v)>4)return;
-    if(ca.pha==='don'){const d=shop(me,220,650)||shop(me,80,2500);if(!d){ca=null;return}const L=xa(d,me);ca.pha='tra';ca.d=d;ca.dai=L;ca.gio+=9+L*.18;say('Khách đã lên xe. Chở tới '+d.ten+'!',5)}
+  function chay(me,dt){if(!ca||ca.het)return;ca.vaT-=dt;if((ca.gio-=dt)<=0)return het(false);const t=xa(ca.d,me),kh=ca.khach,chan=ca.pha==='don'&&kh&&t<9&&block(me.x,me.y,(kh.x-me.x)/(xa(kh,me)||1),(kh.y-me.y)/(xa(kh,me)||1),Math.max(1,xa(kh,me)-.6),()=>1)<Math.max(1,xa(kh,me)-.6)-.9;
+    ca.gan=t<=8;ca.goi=me.walk||t>14?0:chan?3:t>8?1:Math.abs(me.v)>.5?1:2;if(ca.goi!==2){ca.cho=0;return}if((ca.cho=(ca.cho||0)+dt)<.6)return;ca.cho=0;ca.goi=0;
+    if(ca.pha==='don'){const d=shop(me,220,650)||shop(me,80,2500);if(!d){ca=null;return}const L=xa(d,me);ca.pha='tra';ca.d=d;ca.dai=L;ca.gio+=9+Math.max(L,c.dai(me,d))*.2;say('Khách đã lên xe. Chở tới '+d.ten+'!',5)}
     else{const v=Math.round((12e3+ca.dai*50)/1e3)*1e3;pay(v);ca.tien+=v;ca.n++;ca.khach=null;if(ca.n>=CHUYEN)het(true);else{ca.gio+=5;khachMoi(me);say('Nhận '+vnd(v)+'. '+msg,5)}}}
 
   // ---- công an đuổi theo mạng đường, tới gần thì lao thẳng tới
@@ -89,7 +90,7 @@ export function createGta(c){
     let vf=me.vx*cs+me.vy*sn,vl=-me.vx*sn+me.vy*cs;const hb=!!inp.jump;
     if(inp.gas)vf+=(vf<-.3?s.br:Math.min(s.a,s.p/Math.max(4,Math.abs(vf)))*(hb?.35:1)*(off?.6:1))*dt;
     if(inp.brake){if(vf>.4)vf=Math.max(0,vf-s.br*dt);else if(vf>-5)vf-=3.5*dt}
-    const res=LAN+GIO*vf*vf+(off?1.1+Math.abs(vf)*.22:0)+(inp.gas||inp.brake?0:1.1)+(hb?6:0);vf-=Math.sign(vf)*Math.min(Math.abs(vf),res*dt);
+    const res=LAN+GIO*vf*vf+(off?1.1+Math.abs(vf)*.22:0)+(inp.gas||inp.brake?0:1.1)+(hb?6:0)+(ca&&!ca.het&&ca.gan&&!inp.gas?5:0);vf-=Math.sign(vf)*Math.min(Math.abs(vf),res*dt);
     // lốp bám ngang có giới hạn: vượt ngưỡng thì trượt, xe văng đuôi
     const grip=(hb?s.gt:s.g)*(off?.55:1),dv=Math.min(Math.abs(vl),Math.max(Math.abs(vl)*grip*dt,.6*dt));vl-=Math.sign(vl)*Math.min(dv,(hb?6:13)*dt);
     me.slip=Math.abs(vl);me.st=(me.st||0)+((inp.turn||0)-(me.st||0))*Math.min(1,dt*(inp.turn?4:8));
@@ -133,7 +134,8 @@ export function createGta(c){
     cars:()=>[...mine,...cops],show,
     step(me,dt,inp){if((wallAt-=dt)<0){wallAt=.5;walls(me.x,me.y)}if(me.walk)foot(me,dt,inp);else drive(me,dt,inp);slide(dt);police(me,dt);viec(me,dt);
       const t=me.walk?0:spec(me).z;me.zo=(me.zo||0)+((me.walk?.25:t)-(me.zo||0))*Math.min(1,dt*3);if(!me.walk)me.ch=wrap(me.ch+wrap(me.h-me.ch)*Math.min(1,dt*6))},
-    state(me){const o=me.free&&me.walk?near(me):null,n=c.net();return{free:!!me.free,walk:!!me.walk,xe:o?(o.xanh?(o.t[0]==='m'?'xe máy điện':'taxi điện'):spec(o).ten):'',stars,money:vnd(money),msg,ca:ca&&(ca.het?{...ca}:{n:ca.n,tong:CHUYEN,pha:ca.pha,ten:ca.d.ten,d:Math.round(xa(ca.d,me)),gio:Math.ceil(ca.gio)}),street:me.free&&me.gr?n.names[n.E[me.gr.e*7+6]]:null,job:job&&{tour:job.tour&&[job.i+1,job.l.length],ten:job.ten,lay:!!job.lay,d:Math.round(Math.hypot(job.x-me.x,job.y-me.y)),con:job.lay?0:Math.ceil(job.con)}}},
+    dich:()=>ca&&!ca.het?ca.d:job&&!ca?job:null,
+    state(me){const o=me.free&&me.walk?near(me):null,n=c.net();return{free:!!me.free,walk:!!me.walk,xe:o?(o.xanh?(o.t[0]==='m'?'xe máy điện':'taxi điện'):spec(o).ten):'',stars,money:vnd(money),msg,ca:ca&&(ca.het?{...ca}:{n:ca.n,tong:CHUYEN,pha:ca.pha,ten:ca.d.ten,d:Math.round(xa(ca.d,me)),gio:Math.ceil(ca.gio),goi:ca.goi||0}),street:me.free&&me.gr?n.names[n.E[me.gr.e*7+6]]:null,job:job&&{tour:job.tour&&[job.i+1,job.l.length],ten:job.ten,lay:!!job.lay,d:Math.round(Math.hypot(job.x-me.x,job.y-me.y)),con:job.lay?0:Math.ceil(job.con)}}},
     // bản đồ nhỏ, hướng nhìn luôn ở phía trên
     mini(me,g,S){if(!c.net().grid)return;const{E,P,RW,grid}=c.net(),R=150,k=S/2/R,a=me.ch+me.yaw,cs=Math.sin(a),sn=Math.cos(a),pt=(x,y)=>{const X=x-me.x,Y=y-me.y;return[S/2+(X*cs-Y*sn)*k,S/2-(X*sn+Y*cs)*k]};g.clearRect(0,0,S,S);g.save();g.beginPath();g.arc(S/2,S/2,S/2,0,7);g.clip();g.fillStyle='#24323bd9';g.fillRect(0,0,S,S);g.lineCap=g.lineJoin='round';const seen=new Set;
       for(let i=Math.floor((me.x-R)/250);i<=Math.floor((me.x+R)/250);i++)for(let j=Math.floor((me.y-R)/250);j<=Math.floor((me.y+R)/250);j++)for(const e of grid.get(i*1e4+j)||[]){if(seen.has(e))continue;seen.add(e);const cl=E[e*7+2],st=E[e*7+4];g.strokeStyle=cl<6?'#f4f1e6':'#93a3ab';g.lineWidth=Math.max(1.2,RW[e]*k*1.1);g.beginPath();for(let q=0;q<E[e*7+5];q++)g.lineTo(...pt(P[(st+q)*4],P[(st+q)*4+1]));g.stroke()}

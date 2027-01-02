@@ -11,7 +11,12 @@ function tieng(){if(A){A.resume();return}try{A=new AudioContext}catch{return}mo=
 const not=(f,t,d=.16,v=.16,k='triangle')=>{if(!A)return;const o=A.createOscillator(),g=A.createGain(),s=A.currentTime+t;o.type=k;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(g).connect(mo);o.start(s);o.stop(s+d)};
 const va=()=>{if(!A)return;const n=A.sampleRate*.22|0,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.5;s.connect(f).connect(g).connect(mo);s.start()};
 const am={moi:()=>{not(660,0);not(880,.1)},don:()=>{not(523,0);not(659,.09);not(784,.18,.26)},tra:()=>{[523,659,784,1047].forEach((f,i)=>not(f,i*.08,.28))},thang:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>not(f,i*.13,.34,.2))},thua:()=>{[440,370,294].forEach((f,i)=>not(f,i*.2,.4))},va};
-const deu=s=>{if(!may)return;const v=chay&&s?s.v:0,t=A.currentTime,so=v<14?v/14:v<32?.35+(v-14)/28:.45+(v-32)/40,f=38+so*72;for(const[o,k]of may.o)o.frequency.setTargetAtTime(f*k,t,.07);loc.frequency.setTargetAtTime(240+so*620,t,.1);may.g.gain.setTargetAtTime(chay?.05+so*.07:0,t,.12)};
+// tiếng nền tổng hợp: lốp lăn, chợ rì rầm, nước vỗ. Không dùng tệp ngoài.
+let nen2=null;const nenTieng=()=>{if(nen2||!A)return;const n=A.sampleRate*2,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);let p=0;for(let i=0;i<n;i++){p=p*.97+(Math.random()*2-1)*.03;d[i]=p*6}const tao=(k,f,q)=>{const s=A.createBufferSource(),l=A.createBiquadFilter(),g=A.createGain();s.buffer=b;s.loop=true;l.type=k;l.frequency.value=f;l.Q.value=q;g.gain.value=0;s.connect(l).connect(g).connect(mo);s.start(0,Math.random()*2);return{g,l}};nen2={lop:tao('bandpass',700,.6),cho:tao('bandpass',520,1.1),nuoc:tao('lowpass',260,.5)}};
+let bo=null;const xaNuoc=(x,y)=>{if(!bo){bo=[];for(const r of kh.nuoc)for(let i=0;i<r.length;i+=2){const j=(i+2)%r.length,X=r[i],Y=r[i+1];if(Math.abs(X-900)<700&&Math.abs(Y-190)<700)bo.push([X,Y,r[j]-X,r[j+1]-Y])}}let m=99;for(const[a,b,u,v]of bo){const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1))),q=Math.hypot(a+u*t-x,b+v*t-y);if(q<m)m=q}return m};
+let vCu=0,tai=0;
+const deu=s=>{if(!may)return;nenTieng();const v=chay&&s?s.v:0,t=A.currentTime;tai+=(Math.max(-1,Math.min(1,(v-vCu)*.9))-tai)*.35;vCu=v;const so=v<14?v/14:v<32?.35+(v-14)/28:.45+(v-32)/40,f=38+so*72+Math.max(0,tai)*9;for(const[o,k]of may.o)o.frequency.setTargetAtTime(f*k,t,.07);loc.frequency.setTargetAtTime(230+so*560+Math.max(0,tai)*420,t,.1);may.g.gain.setTargetAtTime(chay?.045+so*.05+Math.max(0,tai)*.05:0,t,.12);
+  if(s&&nen2){const d=s.nen|0;nen2.lop.l.frequency.setTargetAtTime(d?1150:640,t,.2);nen2.lop.g.gain.setTargetAtTime(chay?Math.min(1,v/45)*(d?.20:.13):0,t,.15);const c=Math.max(0,1-Math.hypot(s.x-869,s.y-253)/95);nen2.cho.g.gain.setTargetAtTime(chay?c*c*(.20+.05*Math.sin(t*1.7)+.04*Math.sin(t*4.1)):0,t,.3);const w=Math.max(0,1-xaNuoc(s.x,s.y)/38);nen2.nuoc.g.gain.setTargetAtTime(chay?w*w*(.16+.07*Math.sin(t*.9)):0,t,.4)}};
 
 // ---- bản đồ nhỏ và chỉ đường
 const kh=await fetch('/game/khu.json').then(r=>r.json()),ke=new Map,NUT=new Map;
@@ -34,14 +39,14 @@ function ve(s){const n=performance.now(),co=s.pha===1||s.pha===2;if(co&&n-lanTim
 let hb;const bao=t=>{const b=$('bao');b.textContent=t;b.classList.add('hien');clearTimeout(hb);hb=setTimeout(()=>b.classList.remove('hien'),2400)};
 const ghi=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 window.tuUnity=j=>{const s=tt=JSON.parse(j);window.trangThai=s;s.lo=lo;
-  if(s.ev==='san'){ghiKy();man('dau');return}
+  if(s.ev==='san'){gui('muc:'+muc);gui('rung:'+(rung?1:0));ghiKy();man('dau');return}
   ghi('tien',tien(s.tien));ghi('duong',s.duong);ghi('toc',String(Math.round(s.v)));ghi('chuyen',s.tudo?'Chạy thong thả':`Chuyến ${Math.min(5,s.chuyen+1)}/5`);
   const gi=Math.ceil(s.gio);ghi('gio',s.tudo?'':`${gi/60|0}:${String(gi%60).padStart(2,'0')}`);$('gio').classList.toggle('gap',!s.tudo&&gi<=10);
-  ve(s);ghi('viec',s.pha===1?`Đón khách ở ${s.ten}`:s.pha===2?`Chở khách tới ${s.ten}`:'');if(s.pha===1||s.pha===2){const d=daiLo(s.x,s.y),gan=Math.hypot(s.mx-s.x,s.my-s.y);ghi('xa',gan<7?'Tới rồi, chạy vào cột sáng':`còn ${Math.max(5,Math.round(d/5)*5)} m`)}else ghi('xa','');deu(s);
+  ve(s);ghi('viec',s.pha===1?`Đón khách ở ${s.ten}`:s.pha===2?`Chở khách tới ${s.ten}`:'');if(s.pha===1||s.pha===2){const d=daiLo(s.x,s.y),gan=Math.hypot(s.mx-s.x,s.my-s.y);ghi('xa',s.goi===3?'Khách ở phía bên kia, bạn vòng lại nhé':s.goi===2?(s.pha===1?'Khách đang lên xe…':'Khách đang xuống xe…'):s.goi===1?'Thả ga để dừng lại':gan<14?'Sắp tới, chạy chậm lại':`còn ${Math.max(5,Math.round(d/5)*5)} m`)}else ghi('xa','');deu(s);
   if(s.ev){am[s.ev]?.();lanTim=0}
   if(s.ev==='don')bao(`Khách lên xe. Tới ${s.ten} nhé!`);if(s.ev==='tra')bao('Tới nơi! Nhận tiền xe.');if(s.ev==='va'&&!s.tudo)bao('Va quệt, mất 2 giây');if(s.ev==='goc')$('goc').lastChild.textContent=s.mot?'Góc thứ ba':'Góc thứ nhất';
   if(s.ev==='thang'||s.ev==='thua'){chay=false;deu(s);const ok=s.ev==='thang',du=Math.round(s.gio);$('het-ten').textContent=ok?'Xong ca!':'Hết giờ';const sao=ok?s.sao:0;$('sao').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=sao?'co':''}"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg>`).join('');$('sao').setAttribute('aria-label',sao+' sao');
-    let m=`Bạn kiếm được ${tien(s.tien)} sau ${s.chuyen} chuyến, va quệt ${s.va} lần.`;if(ok){m+=` Còn dư ${du} giây.`;if(!ky.tien||sao>ky.sao||sao===ky.sao&&du>ky.gio){ky={tien:s.tien,sao,gio:du};localStorage.setItem('xe-om',JSON.stringify(ky));m+=' Kỷ lục mới!'}}else m+=' Chạy thẳng vào cột sáng, xe tự chậm lại để đón và trả khách.';$('het-chu').textContent=m;setTimeout(()=>man('het'),900)}};
+    let m=`Bạn kiếm được ${tien(s.tien)} sau ${s.chuyen} chuyến, va quệt ${s.va} lần.`;if(ok){m+=` Còn dư ${du} giây.`;if(!ky.tien||sao>ky.sao||sao===ky.sao&&du>ky.gio){ky={tien:s.tien,sao,gio:du};localStorage.setItem('xe-om',JSON.stringify(ky));m+=' Kỷ lục mới!'}}else m+=' Tới cột sáng thì thả ga, xe tự dừng để khách lên xuống.';$('het-chu').textContent=m;setTimeout(()=>man('het'),900)}};
 
 // ---- điều khiển
 const giu=new Set,nut=()=>gui(`nut:${(giu.has('w')?1:0)-(giu.has('s')?1:0)},${(giu.has('d')?1:0)-(giu.has('a')?1:0)},0`);
@@ -51,6 +56,9 @@ const lenh=l=>{tieng();giu.clear();gui(l);chay=true;man(null)};
 for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>lenh(b.dataset.l);
 $('goc').onclick=()=>{gui('goc');khung.focus()};$('nghi').onclick=dung;
 const veTieng=()=>{$('tieng').textContent='Âm thanh: '+(bat?'bật':'tắt');$('tieng').setAttribute('aria-pressed',bat)};veTieng();$('tieng').onclick=()=>{bat=!bat;localStorage.setItem('xe-om-tieng',bat?'1':'0');if(mo)mo.gain.value=bat?1:0;veTieng()};
+const TEN=['nhẹ','vừa','đẹp'];let muc=+(localStorage.getItem('xe-om-muc')??(DAT?0:2)),rung=localStorage.getItem('xe-om-rung')!=='0';
+const TD=m=>Math.min(devicePixelRatio,[1,1.25,1.5][m]);const veMuc=()=>{$('muc').textContent='Đồ họa: '+TEN[muc];$('rung').textContent='Rung màn hình: '+(rung?'bật':'tắt');$('rung').setAttribute('aria-pressed',rung)};veMuc();
+$('muc').onclick=()=>{muc=(muc+1)%3;localStorage.setItem('xe-om-muc',muc);gui('muc:'+muc);veMuc()};$('rung').onclick=()=>{rung=!rung;localStorage.setItem('xe-om-rung',rung?'1':'0');gui('rung:'+(rung?1:0));veMuc()};
 addEventListener('keydown',e=>{if(e.code==='KeyP'||e.code==='Escape'){if(chay)dung();else if(!$('dung').hidden)lenh('tiep')}if($('man').hidden&&['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>document.hidden&&dung());
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -59,4 +67,4 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const loi=t=>{$('loi-chu').textContent=t;man('loi')};
 if(!document.createElement('canvas').getContext('webgl2'))loi('Trình duyệt chưa bật đồ họa 3D (WebGL 2). Bạn thử Chrome, Edge hoặc Safari bản mới nhé.');
 else{const B='/game/Build/web',v='?v='+(kh.v||''),s=document.createElement('script');s.src=B+'.loader.js'+v;s.onerror=()=>loi('Không tải được game. Kiểm tra mạng rồi tải lại.');
-  s.onload=()=>createUnityInstance(khung,{dataUrl:B+'.data.unityweb'+v,frameworkUrl:B+'.framework.js.unityweb'+v,codeUrl:B+'.wasm.unityweb'+v,companyName:'ban-do-3d-my-tho',productName:'Xe om My Tho',productVersion:'1',devicePixelRatio:Math.min(devicePixelRatio,DAT?1.25:1.5),matchWebGLToCanvasSize:true,showBanner:(m,t)=>console[t==='error'?'error':'log'](m)},p=>{$('thanh').style.width=p*100+'%';$('tai-chu').textContent=p<.9?`Đang tải… ${Math.round(p/.9*100)}%`:'Đang dựng phố…'}).then(u=>{U=u;window.xeOm=u},e=>loi('Game dừng khi khởi động: '+e));document.body.append(s)}
+  s.onload=()=>createUnityInstance(khung,{dataUrl:B+'.data.unityweb'+v,frameworkUrl:B+'.framework.js.unityweb'+v,codeUrl:B+'.wasm.unityweb'+v,companyName:'ban-do-3d-my-tho',productName:'Xe om My Tho',productVersion:'1',devicePixelRatio:TD(muc),matchWebGLToCanvasSize:true,showBanner:(m,t)=>console[t==='error'?'error':'log'](m)},p=>{$('thanh').style.width=p*100+'%';$('tai-chu').textContent=p<.9?`Đang tải… ${Math.round(p/.9*100)}%`:'Đang dựng phố…'}).then(u=>{U=u;window.xeOm=u},e=>loi('Game dừng khi khởi động: '+e));document.body.append(s)}

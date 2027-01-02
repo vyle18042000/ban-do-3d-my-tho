@@ -51,4 +51,26 @@ for px in (-PX, PX):  # giàn cong nối hai cột
     n = 16; tr = [(-Y+i/n*2*Y) for i in range(n+1)]; lo = [(px, y, Z+9.0+.25*(1-abs(y)/Y)) for y in tr]; hi = [(px, y, Z+9.5+.75*(1-abs(y)/Y)**.8) for y in tr]
     for i in range(n):
         ong('thep', lo[i], lo[i+1], .05); ong('thep', hi[i], hi[i+1], .06); ong('thep', lo[i], hi[i], .035, 4); ong('thep', (lo if i % 2 else hi)[i], (hi if i % 2 else lo)[i+1], .035, 4); ong('den_vang', tuple(Vector(hi[i])+Vector((0, 0, .08))), tuple(Vector(hi[i+1])+Vector((0, 0, .08))), .05, 3)
-xuat('cauQuay', {'bt': '#a9a79f', 'bt2': '#98968d', 'le': '#a8a398', 'do': '#a9402f', 'trangbv': '#e6e1d6', 'lancan': '#e9e9e4', 'cap': '#b9694a', 'day': '#9cc5c4', 'thep': '#7fa79d'}, 1024, {'bt': 'tuong', 'bt2': 'tuong', 'le': 'gach'}, nhin=[((-44, 1, 5.3), (0, 0, 7)), ((-30, -48, 7), (0, 0, 5))])
+# trụ đầu lan can sơn sọc chéo đỏ trắng, bồn cây bụi hai bên chân cầu phía Trưng Trắc: học từ ảnh khách chụp đăng Facebook 9/2026 (chỉ xem, không chép). Cỡ và chỗ trồng ước bằng mắt.
+import random; random.seed(5)
+for s in (-1, 1):
+    for e in (-1, 1):
+        y = s*6.55; z0 = H(42)+.05; lech = .28
+        for k in range(6):  # từng khoanh xiên
+            a, b = z0+k*.24, z0+(k+1)*.24; d = lambda z, q: min(z0+1.44, max(z0, z+q*lech))
+            v = [(e*42.05+p*.62*e, y+q*.17, d(z, p-.5)) for z in (a, b) for p, q in ((0, -1), (1, -1), (1, 1), (0, 1))]
+            add('do' if k % 2 else 'trangbv', v, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
+    # bồn: thành thấp và bụi cắt tỉa, mặt gồ ghề
+    x0, x1, y0, y1 = -40.2, -35.9, 7.5, 12.5
+    for a, b, c, d in ((x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)): box('le', (a+c)/2, s*(b+d)/2, -.3, abs(c-a)+.16, abs(d-b)+(.16 if a != c else -.16), .5)
+    nx, ny = 18, 21; g = lambda p: min(1, p/.12, (1-p)/.12); V = []
+    for i in range(nx+1):
+        for j in range(ny+1):
+            p, q = i/nx, j/ny; m = max(0, min(g(p), g(q)))**.5
+            V.append((x0+.1+p*(x1-x0-.2)+random.uniform(-.07, .07), s*(y0+.1+q*(y1-y0-.2)+random.uniform(-.07, .07)), .1+m*(.62+.1*sin(i*.9)*cos(j*.7))+random.uniform(-.09, .09)))
+    F = [(i*(ny+1)+j, (i+1)*(ny+1)+j, (i+1)*(ny+1)+j+1, i*(ny+1)+j+1) for i in range(nx) for j in range(ny)]
+    for c in range(3): add('bui'+str(c), V, [f for n, f in enumerate(F) if (n*7919 >> 3) % 3 == c])
+    for _ in range(2600):  # lá nhọn lởm chởm trên mặt bụi
+        i = random.randrange(len(V)); x, y, z = V[i]; a = random.random()*6.283; l = random.uniform(.1, .2); w = .055; u_, v_ = cos(a), sin(a)
+        add('bui'+str(random.randrange(3)), [(x-v_*w, y+u_*w, z), (x+v_*w, y-u_*w, z), (x+u_*l*.6, y+v_*l*.6, z+l)], [(0, 1, 2)])
+xuat('cauQuay', {'bt': '#a9a79f', 'bt2': '#98968d', 'le': '#a8a398', 'do': '#a9402f', 'trangbv': '#e6e1d6', 'lancan': '#e9e9e4', 'cap': '#b9694a', 'day': '#9cc5c4', 'thep': '#7fa79d', 'bui0': '#72862f', 'bui1': '#5d7529', 'bui2': '#8b9a3c'}, 1024, {'bt': 'tuong', 'bt2': 'tuong', 'le': 'gach'}, nhin=[((-44, 1, 5.3), (0, 0, 7)), ((-30, -48, 7), (0, 0, 5)), ((-50, -15, 3), (-36, -4, 2.5))])

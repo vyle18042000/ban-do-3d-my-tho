@@ -225,7 +225,8 @@ export function person(hat,kid){
   }
   return g.done();
 }
-export function bench(){const g=kit();for(const s of[-1,1]){g.box(-.05,s*.75,.21,.4,.08,.42,'#7d8890');g.box(-.27,s*.75,.66,.06,.08,.5,'#7d8890')}for(let i=0;i<3;i++)g.box(-.2+i*.16,0,.43,.13,1.8,.05,'#b87c42');for(let i=0;i<2;i++)g.box(-.29,0,.62+i*.2,.05,1.8,.14,'#c98c4e');return g.done()}
+// ghế đá mài kiểu công viên Việt Nam: mặt ngồi và lưng đúc liền chân, dài 1,5 m (giả lập, cỡ phổ biến)
+export function bench(){const g=kit(),c='#b9b4a8',d='#a39e92';for(const s of[-1,1]){g.box(-.02,s*.5,.2,.38,.12,.4,d);g.box(-.24,s*.5,.62,.09,.12,.52,d)}g.box(0,0,.43,.44,1.5,.07,c);g.box(-.25,0,.72,.07,1.5,.38,c);g.box(-.25,0,.92,.1,1.54,.05,d);return g.done()}
 export function stool(){const g=kit();g.box(0,0,.43,.34,.34,.05,'#ffffff',1);for(const x of[-1,1])for(const y of[-1,1])g.box(x*.13,y*.13,.2,.05,.05,.42,'#ffffff',1);g.box(.8,0,.52,.6,.6,.05,'#4588bd');g.box(.8,0,.26,.09,.09,.5,'#366e9b');g.box(.75,.12,.6,.09,.09,.14,'#b97c3e');return g.done()}
 export function boat(big){const g=kit();if(big){g.box(0,0,.7,30,7,2.2,'#6e4230',0,{tx:1.04,ty:1.06});g.box(0,0,1.82,30.6,7.2,.14,'#9a6144');g.box(3,0,2.5,20,5.6,1.4,'#ba9760',0,{tx:.86,ty:.5});g.box(-11.5,0,3.2,5.2,5,2.8,'#ffffff',1);g.box(-11.5,0,3.7,5.3,5.1,.8,'#568fb2',4);g.box(-11.5,0,4.7,6,5.6,.2,'#be4434');g.box(-9.4,0,5.4,.12,.12,1.4,'#ddd');g.box(-9.4,0,6.1,.3,.3,.3,'#fff3c8',2)}
   else{g.box(-.4,0,.45,9.4,2,.9,'#ffffff',1,{tx:1.06,ty:1.14});g.box(4.9,0,.72,1.5,1.3,.7,'#ffffff',1,{dx:.5,ty:.5});g.box(-.4,0,.92,9.2,1.9,.06,'#ba9566');for(const x of[-4,-1.6,.8,3.1])for(const s of[-1,1])g.box(x,s*.92,1.6,.08,.08,1.5,'#6d5036');g.box(-.5,0,2.42,8.2,2.4,.16,'#ffffff',5,{ty:.86});for(const x of[-2.6,-1,.6,2.2])for(const s of[-1,1]){g.box(x,s*.5,1.25,.3,.42,.6,['#c95744','#3873a4','#e0b342','#4e925d'][(x+3)*1.2&3]);g.ball(x,s*.5,1.7,.15,.14,.17,SKIN,0,0)}for(const s of[-1,1])g.ball(4.7,s*.72,.72,.1,.05,.14,'#c23626',0,0);g.box(5.4,0,1.2,.1,.2,.14,'#fff3c8',2)}return g.done()}
@@ -289,7 +290,7 @@ export function tree(t,far){
       g.card(0,0,12.2,2.7,0,-0.4,0,2.7,0.5,TOP,21,0.95,nc);
       return g.done();
     }
-    g.cone(0,0,0,0.38,6.4,W,6,0.24,19,0.05);
+    g.cone(0,0,0,0.38,6.4,W,6,0.24,19,0.05);g.cone(0,0,0,0.41,1.25,'#eceae2',6,0.37); // gốc quét vôi trắng như ảnh
     for(let i=0;i<4;i++){
       const a=i*1.571+0.35,ca=Math.cos(a),sa=Math.sin(a);
       g.cone(ca*0.09,sa*0.09,5.8,0.17,3.4,W,5,0.08,19,0.18,ca*1.65,sa*1.65);
@@ -384,3 +385,14 @@ export function median(k,p,w,sty){
 }
 // Cột đèn đại lộ Mỹ Tho: trụ thép xanh dương nhạt (đúng 132 Hùng Vương) với cần cong + đèn LED hiện đại
 export function lamp(){const g=kit(),BL='#5589c4';g.cone(0,0,0,.12,7.4,BL,6,.075);g.box(.55,0,7.52,1.15,.08,.08,BL,{dx:.15});g.box(1.38,0,7.72,.82,.08,.08,BL);g.box(1.88,0,7.66,.68,.26,.11,'#fff1c4',2);g.box(0,0,.32,.36,.36,.64,'#606a70');return g.done()}
+// Mái tôn chợ bờ kênh Trưng Trắc, dùng chung cho web và game. hang: mỗi hàng cột [x trái, y, x phải, y]; trả về chỗ các chân cột.
+// Vị trí dọc kênh và bề ngang xem đối chiếu trên ảnh vệ tinh; cao và kết cấu ước theo ảnh khách chụp, chưa đo.
+export function maiCho(k,hang,gan){const n=hang.length-1,chan=[],ho=(u,i)=>{const q=hang[i];return[q[0]+(q[2]-q[0])*u,q[1]+(q[3]-q[1])*u]},H=u=>3.55+1.35*(1-Math.abs(u-.5)*2),T='#46584f';
+  const thanh=(u0,i0,z0,u1,i1,z1,w)=>{const a=ho(u0,i0),b=ho(u1,i1),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=-(b[1]-a[1])/l*w/2,y=(b[0]-a[0])/l*w/2,c=[.275,.345,.31];for(const[p,q,r,s]of[[-1,0,1,0],[1,0,1,1],[1,1,-1,1],[-1,1,-1,0]])k.quad([a[0]+x*p,a[1]+y*p,z0+q*w],[b[0]+x*p,b[1]+y*p,z1+q*w],[b[0]+x*r,b[1]+y*r,z1+s*w],[a[0]+x*r,a[1]+y*r,z0+s*w],c)};
+  for(let i=0;i<n;i++){const j=i+1;for(const[u0,u1]of[[-.07,.5],[.5,1.07]])k.quad([...ho(u0,i),H(u0)+.12],[...ho(u1,i),H(u1)+.12],[...ho(u1,j),H(u1)+.12],[...ho(u0,j),H(u0)+.12],[.66,.74,.68],16);
+    if(gan)for(let m=0;m<7;m++){const t=(m+.5)/7,e=.055,p=(u,t)=>{const a=ho(u,i),b=ho(u,j);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,H(u)+.15]};for(const[u0,u1]of[[-.07,.5],[.5,1.07]])k.quad(p(u0,t-e),p(u1,t-e),p(u1,t+e),p(u0,t+e),m%3?[.5,.58,.53]:[.44,.47,.42],16)} // gân tôn và mối ghép, chỉ vẽ trên web
+    for(const u of[-.07,1.07])k.quad([...ho(u,i),H(u)-.14],[...ho(u,j),H(u)-.14],[...ho(u,j),H(u)+.13],[...ho(u,i),H(u)+.13],[.5,.58,.53]);
+    for(const u of[0,.17,.34,.5,.66,.83,1])thanh(u,i,H(u)+.02,u,j,H(u)+.02,.07)}
+  for(let i=0;i<=n;i++){for(const u of[.04,.5,.96]){const q=ho(u,i),h=H(u);k.box(q[0],q[1],h/2,.14,.14,h,T);k.box(q[0],q[1],.15,.36,.36,.3,'#8b8d88');chan.push(q)}
+    for(const[u0,u1]of[[-.05,.5],[.5,1.05]])thanh(u0,i,H(u0)-.06,u1,i,H(u1)-.06,.08);thanh(.04,i,3.5,.96,i,3.5,.06);for(const[p,q]of[[.2,.35],[.35,.5],[.65,.5],[.8,.65]])thanh(p,i,3.5,q,i,H(q)-.06,.04)}
+  return chan}

@@ -3,7 +3,21 @@ import {Group,DirectionalLight,HemisphereLight,AmbientLight,MeshLambertMaterial,
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-export function createGlbManager(scene, onSwap, compileObj) {
+// Chỗ nào của công trình nằm giữa máy quay và người lái thì làm mờ dần, cùng cách với nhà thường (hàm cut trong life.js)
+const moChan = (mat, u) => {
+  mat.onBeforeCompile = s => {
+    s.uniforms.uMe = u.uMe; s.uniforms.uCam = u.uCam;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTG=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vTG;uniform vec4 uMe;uniform vec3 uCam;
+float chan(vec3 w){if(uMe.w<=0.||w.z<uMe.z-.7)return 0.;vec3 a=uMe.xyz-uCam,d=w-uCam;float L=length(a),t=dot(d,a)/L;if(t>L-uMe.w)return 0.;float r=length(d-a*(max(t,0.)/L)),k=mix(8.,2.6,clamp(t/L,0.,1.))+uMe.w*.25;return 1.-smoothstep(k*.82,k*1.08,r);}`)
+      .replace('void main() {', 'void main() {\nif(chan(vTG)>fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))+.001)discard;');
+  };
+  mat.customProgramCacheKey = () => 'mo-chan';
+  return mat;
+};
+
+export function createGlbManager(scene, onSwap, compileObj, uni) {
   const root = new Group();
   root.name = 'glb-landmarks-root';
   const sunL = new DirectionalLight(0xfff5e6, 2.25);
@@ -67,9 +81,9 @@ export function createGlbManager(scene, onSwap, compileObj) {
                 const conv = m => {
                   if (m.name.startsWith('den_')) { const b = new MeshBasicMaterial({ color: m.color, transparent: true, opacity: 0, depthWrite: false }); b.visible = false; den.push(b); if (lastU) sangDen(lastU); return b; }
                   if (m.map) { m.map.colorSpace = e.srgb ? SRGBColorSpace : NoColorSpace; m.map.anisotropy = 2; m.map.needsUpdate = true; }
-                  const lm = new MeshLambertMaterial({ map: m.map || null, color: e.tint ? e.tint : (m.color || 0xffffff), toneMapped: false, side: m.side });
+                  const lm = new MeshLambertMaterial({ map: m.map || null, color: e.tint ? e.tint : (m.color || 0xffffff), toneMapped: false, side: m.side, vertexColors: !!n.geometry.attributes.color });
                   m.dispose?.();
-                  return lm;
+                  return uni ? moChan(lm, uni) : lm;
                 };
                 n.material = Array.isArray(n.material) ? n.material.map(conv) : conv(n.material);
               }

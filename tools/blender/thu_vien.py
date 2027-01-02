@@ -92,7 +92,7 @@ def cua(mp, ds, mat='kinh', lui=-.22, song=None):
     tam(mat, mp, ds, (), .04, lui)
     if song:
         a, b = min(p[0] for p in ds), max(p[0] for p in ds); z, t = min(p[1] for p in ds), max(p[1] for p in ds)
-        for i in range(1, song[0]): s = a + (b-a)*i/song[0]; h = max(y for x, y in ds if abs(x-s) < (b-a)*.3) - z; k = .96 if song[0] == 2 else .9; hop(mp, 'khung', s, z, .06, h*k, .07, lui+.06)
+        for i in range(1, song[0]): s = a + (b-a)*i/song[0]; h = max((y for x, y in ds if abs(x-s) < (b-a)*.3), default=t) - z; k = .96 if song[0] == 2 else .9; hop(mp, 'khung', s, z, .06, h*k, .07, lui+.06)
         for i in range(1, song[1]): hop(mp, 'khung', (a+b)/2, z + (t-z)*.72*i/song[1]*1.15, b-a, .06, .07, lui+.06)
 def hop(mp, mat, s, z, w, h, day, lui=0):
     """hộp gắn trên mặt tường"""

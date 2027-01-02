@@ -14,6 +14,10 @@ let bin,idx;const ready=(async()=>{const[b,i]=await Promise.all([fetch('/data/bl
 const EX=[
   [510,662,362,512],   // Trường THPT Nguyễn Đình Chiểu
   [826,902,224,280],   // Chợ Mỹ Tho
+  [838,846.5,-253,-247], // Nhà cổ góc 30/4 - Huyện Toại
+  [854,861,-118,-112],   // Rạp Định Tường xưa
+  [722,752,-241,-230],   // Ngân hàng Nhà nước và Bảo Việt, góc Lê Lợi - 30/4
+  [662,671,-216,-208],   // Bưu điện thành phố Mỹ Tho
   [1289,1317,70,95],   // Nhà Bạch Công Tử
   [622,692,824,934],   // Bảo tàng Tiền Giang / Đồng Tháp
   [520,583,738,813],   // Tòa Giám mục Mỹ Tho

@@ -90,31 +90,33 @@ with khung(tx, ty):
         vien('trang', m, f1(0)[0], .25, .25, .2, True); vien('trang', m, no_(f1(0)[0], .5), .12, .12, .1, True); hong(0, 9.2, 1.2, m)
     box('toi', 0, 0, .9, w-2.2, w-2.2, 11)
     phao('trang', 0, 0, 12.1, w, w, [(.1, .12), (.3, .16), (.42, .14), (.2, .1)])
-    f2 = lambda c: [vom(c-.95, 14.3, 1.15, 3.3, True, 7), vom(c+.95, 14.3, 1.15, 3.3, True, 7), tron(c, 18.0, .42, 14)]; w2 = 5.7
+    w2 = 5.7; f2 = lambda c: [vom(c, 13.5, 1.5, 3.1, True, 8), tron(c, 17.45, .52, 18)]   # ô vòm đặt tượng thánh, ô tròn phía trên (ảnh curid 157918189)
     for m in tang(12.6, 7.0, w2, f2):
         for q in f2(0): vien('trang', m, q, .15, .14, .12)
-        hop(m, 'trang', 0, 14.05, 3.6, .18, .25, .18); hop(m, 'trang', 0, 13.3, 4.4, .14, .15, .1)
-        for c in (-.95, .95):
-            for i in range(9): hop(m, 'chop2', c, 14.4+i*.27, 1.1, .07, .1, -.25)
-    box('toi', 0, 0, 12.6, w2-1.3, w2-1.3, 7)
+        vien('trang', m, vom(0, 13.3, 2.9, 5.6, True, 10), .2, .16, .14, True); hop(m, 'trang', 0, 13.2, 3.4, .16, .25, .18); tam('chop', m, tron(0, 17.45, .5, 18), [tron(.22*cos(q*pi/3), 17.45+.22*sin(q*pi/3), .1, 6) for q in range(6)], .06, -.2)
+        for i in range(14): hop(m, 'trang', -2.1+i*.323, 19.12, .15, .3, .14, .1)
+    for a in range(4):
+        with khung(0, 0, 0, a*pi/2): tien('da_tuong', w2/2-.35, 0, [(.34, 13.5), (.3, 14.1), (.2, 14.9), (.27, 15.45), (.1, 15.72), (.15, 15.85), (.14, 16.05), (0, 16.2)], 9)
+    box('toi', 0, 0, 12.6, w2-1.7, w2-1.7, 7)
     phao('trang', 0, 0, 19.6, w2, w2, [(.1, .12), (.3, .16), (.4, .14), (.15, .1)]); w3_ = 4.9
     f3 = lambda c: [tron(c, 21.9, .95, 26)]
+    mt_ = -1
     for m in tang(20.1, 3.5, w3_, f3):
-        vien('trang', m, f3(0)[0], .18, .2, .16); tam('matdh', m, f3(0)[0], (), .05, -.08); hop(m, 'da_den', 0, 21.9, .07, .7, .03, -.02); hop(m, 'da_den', .25, 21.87, .55, .07, .03, -.02)
+        mt_ += 1; vien('trang', m, f3(0)[0], .18, .2, .16)
+        if mt_ % 2: tam('chop', m, f3(0)[0], [tron(.55*cos(q*pi/4), 21.9+.55*sin(q*pi/4), .17, 7) for q in range(8)]+[tron(0, 21.9, .2, 8)], .07, -.08); continue   # mặt bên là hoa gió trắng
+        tam('matdh', m, f3(0)[0], (), .05, -.08); hop(m, 'da_den', 0, 21.9, .07, .7, .03, -.02); hop(m, 'da_den', .25, 21.87, .55, .07, .03, -.02)
         for i in range(12): a = i*pi/6; hop(m, 'da_den', .78*cos(a), 21.84+.78*sin(a), .09, .11, .03, -.03)
     box('toi', 0, 0, 20.1, w3_-1.2, w3_-1.2, 3.4)
     phao('trang', 0, 0, 23.6, w3_, w3_, [(.1, .12), (.28, .15), (.12, .1)])
     for (z, h, ww, r) in ((.9, 11.2, w, .8), (12.6, 7, w2, .7), (20.1, 3.5, w3_, .6)):
         for i in (-1, 1):
-            for j in (-1, 1): box(T, i*ww/2, j*ww/2, z, r, r, h); box('trang', i*ww/2, j*ww/2, z+h-.5, r+.16, r+.16, .22, True); box('trang', i*ww/2, j*ww/2, z, r+.14, r+.14, .4)
-    for i in (-1, 1):
-        for j in (-1, 1): box('trang', i*2.25, j*2.25, 23.97, .6, .6, .7); tien('trang', i*2.25, j*2.25, [(.34, 24.67), (.1, 25.3), (0, 25.6)], 6)
-    for a in range(4):
-        with khung(0, 0, 0, a*pi/2): lan_can('trang', (2.25, -1.9), (2.25, 1.9), 23.97, .65, .34, .08)
-    for i in range(8):  # vòm lồng gân trắng
-        a = i*pi/4; q = [(1.7*cos(t/6*pi/2), 24+2.6*sin(t/6*pi/2)) for t in range(7)]
-        for u, v in zip(q, q[1:]): ong('trang', (u[0]*cos(a), u[0]*sin(a), u[1]), (v[0]*cos(a), v[0]*sin(a), v[1]), .1)
-    tien('trang', 0, 0, [(1.85, 23.95), (1.85, 24.15), (1.6, 24.2)], 16); tien('trang', 0, 0, [(.3, 26.5), (.34, 26.7), (0, 26.9)], 8); thanh_gia('trang', 0, 0, 26.8, 1.7, .16)
+            for j in (-1, 1): box('vangdam' if z > 1 else T, i*ww/2, j*ww/2, z, r, r, h); box('trang', i*ww/2, j*ww/2, z+h-.5, r+.16, r+.16, .22, True); box('trang', i*ww/2, j*ww/2, z, r+.14, r+.14, .4)
+    tien('bac', 0, 0, [(2.05, 23.95), (2.05, 24.3), (1.9, 24.35), (1.9, 24.85), (0, 24.9)], 8, pi/8)   # bệ tám cạnh, vương miện bốn dải cong
+    for i in range(4):
+        with khung(0, 0, 0, i*pi/2+pi/4):
+            q = [(1.5, 24.85), (1.95, 25.7), (2.05, 26.5), (1.8, 27.3), (1.2, 27.85), (.5, 28.1), (.1, 28.15)]
+            for (r0, z0), (r1, z1) in zip(q, q[1:]): add('trang', [(r0, -.24, z0), (r0, .24, z0), (r1, .24, z1), (r1, -.24, z1), (r0*.93-.05, -.24, z0), (r0*.93-.05, .24, z0), (r1*.93-.05, .24, z1-.06), (r1*.93-.05, -.24, z1-.06)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2)])
+    tien('trang', 0, 0, [(.12, 24.9), (.12, 28.0), (.3, 28.05), (.3, 28.3), (0, 28.4)], 8); thanh_gia('trang', 0, 0, 28.3, 1.9, .2); ong('sat', (0, 0, 30), (0, 0, 31.4), .03, 4)
 # ---- bậc thềm, chậu kiểng, hàng rào và cổng ra Hùng Vương
 for i in range(5): box('bac', F+.5+i*.42, 0, 0, .45 if i else 1.4, 9.2+i*.5, .9-i*.18)
 for s in (-1, 1):
@@ -133,5 +135,5 @@ for s in (-1, 1):
         y1, y2 = s*(7.3+k*3.3-3.05 if k else 4.35), y-s*.25; m = (y1+y2)/2; g = abs(y2-y1); box('da_den', fx, m, 0, .28, g, .35); box('trang', fx, m, .35, .25, g, .35); box('trang', fx, m, 1.0, .2, g, .18, True)
         for i in range(round(g/.2)): ong('sat', (fx, y1+(y2-y1)*(i+.5)/round(g/.2), .7), (fx, y1+(y2-y1)*(i+.5)/round(g/.2), 1.95), .018, 4)
         ong('sat', (fx, y1, 1.75), (fx, y2, 1.75), .025, 4)
-xuat('nhaTho', {'vang': '#ecdbb0', 'trang': '#f7f1e2', 'chan': '#c9c1b2', 'san': '#c3bdb0', 'ngoi': '#8c5a4a', 'kinhmau': '#3f5f74', 'kinhhoa': '#7d6a86', 'godo': '#7c2f22', 'khung': '#eadfc2', 'xanhla': '#2f7854', 'da_den': '#2c2b2a', 'chop': '#d9d3c4', 'chop2': '#e9e3d4', 'matdh': '#f6f3ea', 'bac': '#ddd7ca', 'hong': '#d85aa0', 'gachtrang': '#ece5d6', 'sat': '#25262a', 'dong': '#b08a3c'},
+xuat('nhaTho', {'vang': '#ecdbb0', 'vangdam': '#e0bd80', 'da_tuong': '#a98f72', 'trang': '#f7f1e2', 'chan': '#c9c1b2', 'san': '#c3bdb0', 'ngoi': '#8c5a4a', 'kinhmau': '#3f5f74', 'kinhhoa': '#7d6a86', 'godo': '#7c2f22', 'khung': '#eadfc2', 'xanhla': '#2f7854', 'da_den': '#2c2b2a', 'chop': '#d9d3c4', 'chop2': '#e9e3d4', 'matdh': '#f6f3ea', 'bac': '#ddd7ca', 'hong': '#d85aa0', 'gachtrang': '#ece5d6', 'sat': '#25262a', 'dong': '#b08a3c'},
      kieu={'vang': 'tuong', 'ngoi': 'ngoi', 'san': 'gach', 'hong': 'la'}, nhin=[((50, 9, 2.2), (18, -2.5, 10)), ((62, -38, 20), (4, 0, 8)), ((30, 3.5, 2.2), (20, -4, 8))])

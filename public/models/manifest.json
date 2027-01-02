@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "note": "Dựng bằng Blender theo ảnh thật và ảnh vệ tinh (tools/blender): choMyTho, nhaTho, nhaBachCongTu, cauQuay, thptNguyenDinhChieu, baoTangTienGiang. vinhTrang, diLac, thuKhoaHuan là mô hình Meshy. rotZ = góc mặt trước như LANDMARKS.",
+  "note": "Dựng bằng Blender theo ảnh thật và ảnh vệ tinh (tools/blender): choMyTho, nhaTho, nhaBachCongTu, cauQuay, thptNguyenDinhChieu, baoTangTienGiang, nhaCo304, rapDinhTuong (ảnh Commons 59085174, 59085153, 60611012, 60611008, CC BY 3.0), tinhUy, nganHang, buuDien (59085164, 60576718, 59085184, 59085197, CC BY 3.0), nhaThoSan, vongXoayCau (157918186, 157918293, 157887532, CC0). vinhTrang là mô hình Meshy. thuKhoaHuan, diLac, aDiDa, nietBan nặn lại bằng tools/blender/tuong.py theo ảnh Commons. rotZ = góc mặt trước như LANDMARKS.",
   "models": {
     "thuKhoaHuan": {
       "url": "/models/thuKhoaHuan.glb",
@@ -9,18 +9,22 @@
       "y": -283.0,
       "z": 5.18,
       "rotZ": 2.95,
-      "scale": [12.8, 12.8, 12.8],
-      "lodDist": 1200
+      "scale": [1, 1, 1],
+      "rad": 14,
+      "lodDist": 1500,
+      "srgb": true
     },
     "diLac": {
       "url": "/models/diLac.glb",
       "mode": "replace",
       "x": 1432.0,
       "y": 858.0,
-      "z": 6.22,
-      "rotZ": -1.05,
-      "scale": [17.8, 17.8, 16.6],
-      "lodDist": 1400
+      "z": 6.28,
+      "rotZ": -1.571,
+      "scale": [1, 1, 1],
+      "rad": 26,
+      "lodDist": 1500,
+      "srgb": true
     },
     "vinhTrang": {
       "url": "/models/vinhTrang.glb",
@@ -102,6 +106,114 @@
       "scale": [1, 1, 1],
       "rad": 62,
       "lodDist": 1400,
+      "srgb": true
+    },
+    "aDiDa": {
+      "url": "/models/aDiDa.glb",
+      "mode": "replace",
+      "x": 1460,
+      "y": 766,
+      "z": 7.6,
+      "rotZ": -1.62,
+      "scale": [1, 1, 1],
+      "rad": 30,
+      "lodDist": 1500,
+      "srgb": true
+    },
+    "nietBan": {
+      "url": "/models/nietBan.glb",
+      "mode": "replace",
+      "x": 1472,
+      "y": 952.3,
+      "z": 3.5,
+      "rotZ": -1.655,
+      "scale": [1, 1, 1],
+      "rad": 30,
+      "lodDist": 1500,
+      "srgb": true
+    },
+    "nhaCo304": {
+      "url": "/models/nhaCo304.glb",
+      "mode": "replace",
+      "x": 845.9,
+      "y": -250.4,
+      "z": 0.0,
+      "rotZ": -1.671,
+      "scale": [1, 1, 1],
+      "rad": 18,
+      "lodDist": 1400,
+      "srgb": true
+    },
+    "rapDinhTuong": {
+      "url": "/models/rapDinhTuong.glb",
+      "mode": "replace",
+      "x": 857.7,
+      "y": -115.3,
+      "z": 0.0,
+      "rotZ": -0.079,
+      "scale": [1, 1, 1],
+      "rad": 22,
+      "lodDist": 1400,
+      "srgb": true
+    },
+    "tinhUy": {
+      "url": "/models/tinhUy.glb",
+      "mode": "replace",
+      "x": 556.5,
+      "y": -189,
+      "z": 0.0,
+      "rotZ": -1.571,
+      "scale": [1, 1, 1],
+      "rad": 66,
+      "lodDist": 1400,
+      "srgb": true
+    },
+    "nganHang": {
+      "url": "/models/nganHang.glb",
+      "mode": "replace",
+      "x": 727,
+      "y": -235,
+      "z": 0.0,
+      "rotZ": -1.651,
+      "scale": [1, 1, 1],
+      "rad": 34,
+      "lodDist": 1400,
+      "srgb": true
+    },
+    "buuDien": {
+      "url": "/models/buuDien.glb",
+      "mode": "replace",
+      "x": 649.5,
+      "y": -230.8,
+      "z": 0.0,
+      "rotZ": -1.651,
+      "scale": [1, 1, 1],
+      "rad": 72,
+      "lodDist": 1400,
+      "srgb": true
+    },
+    "nhaThoSan": {
+      "url": "/models/nhaThoSan.glb",
+      "mode": "replace",
+      "x": 544.5,
+      "y": 718,
+      "z": 0.0,
+      "rotZ": 3.077,
+      "scale": [1, 1, 1],
+      "rad": 48,
+      "lodDist": 1000,
+      "srgb": true
+    },
+    "vongXoayCau": {
+      "url": "/models/vongXoayCau.glb",
+      "mode": "replace",
+      "x": 490.8,
+      "y": 696,
+      "z": 0.0,
+      "rotZ": 0,
+      "scale": [1, 1, 1],
+      "rad": 10,
+      "lodDist": 700,
       "srgb": true
     }
   }

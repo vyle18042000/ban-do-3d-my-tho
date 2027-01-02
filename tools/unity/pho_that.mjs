@@ -1,10 +1,10 @@
-// Số liệu đường quanh chợ Mỹ Tho, ước lượng bằng mắt từ Street View (ảnh 2019–2025) và phép canh tim đường vào đúng khe giữa hai dãy nhà.
+// Số liệu đường quanh chợ Mỹ Tho, ước lượng bằng mắt từ Street View (ảnh 2019–2025; CẦN THAY bằng số đo thực địa, xem docs/doi-chieu-my-tho.md) và phép canh tim đường vào đúng khe giữa hai dãy nhà.
 // w: bề rộng mặt đường (m), he: vỉa hè mỗi bên, mat: 0 gạch đỏ | 1 gạch sáng | 2 bê tông, bt: mặt đường bê tông,
 // vach: có vạch tim, cay: hàng cây, che: tỉ lệ nhà có mái che, hang: mật độ dù và sạp, day: cột điện và dây
 export const PHO={
   'Trưng Trắc':{w:8,he:2,mat:1,vach:1,che:.85,hang:.5,day:1},
   'Nguyễn Huệ':{w:8,he:2.2,mat:0,che:.8,hang:.45,day:1},
-  'Võ Tánh':{w:8.5,he:1.4,mat:2,bt:1,che:.95,hang:.9,day:1},
+  'Võ Tánh':{w:8.5,he:1.4,mat:2,che:.95,hang:.9,day:1},
   'Lê Văn Duyệt':{w:8.5,he:2.6,mat:0,che:.6,hang:.15,day:1},
   'Lý Công Uẩn':{w:8.5,he:2.2,mat:1,che:.85,hang:.2,day:1},
   'Lê Thị Phỉ':{w:8.5,he:2.6,mat:1,che:.6,hang:.45,day:1},
@@ -17,8 +17,8 @@ export const PHO={
 const CHUNG={3:{w:9,he:2.6,mat:1,vach:1,che:.4,day:1},4:{w:7,he:2.2,mat:1,vach:1,che:.45,day:1},6:{w:5,he:1,mat:2,che:.45,day:1},8:{w:3.4,he:0,mat:2,bt:1,che:.12,hem:1}};
 const HEM={w:3.6,he:0,mat:2,bt:1,che:.15,hem:1};
 export const kieu=(ten,c,y)=>{const k=PHO[ten]||(c===6&&!ten?HEM:CHUNG[c])||null;if(!k)return null;
-  // đoạn Trưng Trắc trước chợ: bê tông, không kẻ vạch, sạp hai bên
-  return ten==='Trưng Trắc'&&y>205&&y<440?{...k,w:y<345?8.5:7,he:1.4,mat:2,bt:1,vach:0,che:1,hang:.95}:k};
+  // đoạn Trưng Trắc trước chợ: nhựa cũ (suy theo ảnh Commons 59085021, 59085075, 60611008 chụp các đường kề bên), không kẻ vạch, sạp hai bên
+  return ten==='Trưng Trắc'&&y>205&&y<440?{...k,w:y<345?8.5:7,he:1.4,mat:2,vach:0,che:1,hang:.95}:k};
 const vong=(r,x,y)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>y)!==(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c};
 /** nha: danh sách đa giác; nuoc(x,y); trả về g đã chia nhỏ và dời tim đường, kèm bề rộng từng cạnh */
 export function canhDuong(g,nha,nuoc,trong){

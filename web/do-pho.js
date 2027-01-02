@@ -12,7 +12,7 @@ export function createDoPho({G,put,flush,M,smL,mat,u,blend}){
    vec3 A=iP.xyz,B=vec3(iP.w,iS.xy);vec2 d=B.xy-A.xy;float L=max(length(d),.1);d/=L;float t=position.x,a=L*L/(8.*aD.z*iS.z),x=(t-.5)*L;
    vec3 p=mix(A,B,t);p.xy+=vec2(-d.y,d.x)*aD.x;p.z+=aD.y+a*(cosh(x/a)-cosh(.5*L/a));
    vec3 T=normalize(vec3(d,sinh(x/a))),V=uCam-p;float D=length(V);p+=normalize(cross(T,V/D))*position.y*max(aD.w*.5,D*.00042);vW=p;gl_Position=projectionMatrix*vec4(p,1.);}`,
-   `varying vec3 vW;void main(){float D=distance(vW,uCam);gl_FragColor=vec4(mix(vec3(.10,.105,.11)*(.35+.65*uDay),uHor,max(fogv(D),smoothstep(160.,340.,D))),1.);}`,u));
+   `varying vec3 vW;void main(){float D=distance(vW,uCam);if(smoothstep(6.,17.,D)<fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584)))))discard;gl_FragColor=vec4(mix(vec3(.10,.105,.11)*(.35+.65*uDay),uHor,max(fogv(D),smoothstep(160.,340.,D))),1.);}`,u));
   const hop=f=>{const k=M.kit();f(k);return k.done()};
   const cot=G(hop(k=>{k.cone(0,0,0,.17,8.8,'#a9a69c',8,.1);k.box(0,0,8.35,.1,1.35,.1,'#8b8a82');for(const y of[-.55,0,.55])k.box(0,y,8.48,.07,.07,.2,'#6b4a3c');k.box(.2,.05,5.1,.26,.42,.56,'#c3c7c5');k.box(.17,0,1.62,.02,.24,.32,'#f2efe4');k.box(.172,0,1.98,.02,.22,.2,'#f0cf3e')}),300,{},mat);
   const chau=G(hop(k=>{k.cone(0,0,0,.17,.36,'#9c5a3c',9,.25);k.cone(0,0,.34,.03,.5,'#5b4630',5,.02);k.ball(0,0,.86,.34,.34,.32,[.24,.42,.17],0,1,.2);k.ball(.14,.1,1.05,.2,.2,.18,[.30,.50,.20],0,1,.2);k.ball(-.12,-.08,1.02,.07,.07,.06,[.86,.28,.42]);k.ball(.2,-.12,.92,.07,.07,.06,[.88,.34,.48])}),220,{},mat);
@@ -51,7 +51,9 @@ export function createDoPho({G,put,flush,M,smL,mat,u,blend}){
       for(let i=0;i<=m;i++){const[x,y,z,dx,dy]=tai(5+(L-10)*i/m);if(z>.3)continue;
         // hướng đường thống nhất theo tên để cột luôn nằm một bên
         const q=(Math.abs(dx)>Math.abs(dy)?dx:dy)<0?-1:1,X=x-dy*of*ben*q,Y=y+dx*of*ben*q;if(onRoad(X,Y)){ds.push(null);continue}const cu=gan(X,Y);if(cu){ds.push(cu);continue}const c=[X,Y,Math.atan2(dy,dx)],kl=Math.floor(X/10)*1e5+Math.floor(Y/10);(luoi.get(kl)??luoi.set(kl,[]).get(kl)).push(c);ds.push(c);oc(X,Y).cot.push(c);
-        const r=bam(X,Y);if(r<.16&&he>1.3)oc(X,Y).xe.push([X+dx*5,Y+dy*5,Math.atan2(dy,dx),r/.16,0]);else if(r>.86)oc(X,Y).xe.push([X+dx*1.3,Y+dy*1.3,Math.atan2(dy,dx),0,1])}
+        const r=bam(X,Y);const le=ben*q,cho=d=>{const a=X+dx*d-dy*.35*le,b=Y+dy*d+dx*.35*le;return[[.85,.45],[.85,-.45],[-.85,.45],[-.85,-.45],[0,0]].some(([i,j])=>onRoad(a+dx*i-dy*j,b+dy*i+dx*j))?null:[a,b]};
+        // xe đẩy, thùng rác đứng trọn trên lề, không lấn lòng đường ở chỗ giao
+        if(r<.16&&he>1.3){const p=cho(5)||cho(-5);if(p)oc(X,Y).xe.push([...p,Math.atan2(dy,dx),r/.16,0])}else if(r>.86){const p=cho(1.3)||cho(-1.3);if(p)oc(X,Y).xe.push([...p,Math.atan2(dy,dx),0,1])}}
       for(let i=1;i<ds.length;i++)if(ds[i-1]&&ds[i])noi.push([ds[i-1],ds[i]]);
       for(const[c,nut]of[[ds[0],E[e*7]],[ds[ds.length-1],E[e*7+1]]])if(c){const k=ten+':'+nut,d=dau.get(k);if(d){if(Math.hypot(d[0]-c[0],d[1]-c[1])<46)noi.push([d,c])}else dau.set(k,c)}
     }
