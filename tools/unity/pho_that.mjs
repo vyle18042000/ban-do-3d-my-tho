@@ -11,6 +11,7 @@ export const PHO={
   'Lê Lợi':{w:11,he:4,mat:1,vach:1,cay:1,che:.45,hang:.05},
   'Thủ Khoa Huân':{w:11.5,he:3.2,mat:0,vach:1,cay:1,che:.7,hang:.03,day:1},
   'Lê Đại Hành':{w:8,he:3,mat:1,vach:1,che:.4},
+  '30 Tháng 4':{w:9,he:2.6,mat:0,vach:1,che:.1,day:1}, // mỗi chiều; chưa đối chiếu ảnh, lấy như bản đồ web
   'Phan Thanh Giản':{w:4,he:0,mat:2,che:.25,hem:1,day:1},
   'Cầu Quay':{w:7.5,he:0,mat:2,vach:1,giu:1},
 };

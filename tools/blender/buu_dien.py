@@ -38,15 +38,16 @@ with khung(tx, ty, 11):
     for z, a in ((12, .4), (15, 2.2), (19, 3.6), (22, 1.2), (30, 5.0)): r = nua(z)+.45; tien('trang', cos(a)*r, sin(a)*r, [(0, z-.5), (.55, z-.2), (.6, z), (.55, z+.2), (0, z+.5)], 9)
     ong('do', (0, 0, H), (0, 0, H+4), .05, 4)
 # hàng rào trụ gạch nâu đội đèn cầu, bảng tên đá, quán cà phê trước sân
-R = 23.0; add('san', [(X-1, -Y-1, .04), (R+.6, -Y-1, .04), (R+.6, Y+1, .04), (X-1, Y+1, .04)], [(0, 1, 2, 3)])
+R = 17.8  # mép bó vỉa 30/4 cách mặt tiền khoảng 6 m, chừa vỉa hè ngoài rào
+add('san', [(X-1, -Y-1, .04), (R+.6, -Y-1, .04), (R+.6, Y+1, .04), (X-1, Y+1, .04)], [(0, 1, 2, 3)])
 for i, y in enumerate((-18.5, -14.6, -10.7, -6.8, 1.8, 5.7, 9.6, 13.5, 18.5)):
     box('gachnau', R, y, 0, .8, .8, 1.9); box('da', R, y, 1.9, .95, .95, .12, True); tien('kem', R, y, [(.1, 2.0), (.27, 2.2), (.27, 2.35), (0, 2.6)], 8)
 for a, b in ((-18.5, -14.6), (-14.6, -10.7), (9.6, 13.5), (13.5, 18.5)):
     box('gachnau', R, (a+b)/2, 0, .35, b-a-.8, .6); [box('xam', R, (a+b)/2, z, .05, b-a-.8, .05, True) for z in (.8, 1.1, 1.4)]
 box('dadam', R, -2.5, 0, .5, 8.0, 2.2); box('da', R, -2.5, 2.2, .65, 8.2, .14, True)
-box('toi', R-5, -14.5, 3.0, 6.5, 8.4, .25, True); [box('do', R-1.8, y, 0, .3, .3, 4.6) for y in (-12.6, -9.8)]; box('do', R-1.8, -11.2, 4.3, .3, 3.1, .35, True); [cot('xam', x, y, 0, 3.0, .08, 'xam', 6) for x in (R-8, R-2) for y in (-18.4, -13.2)]
-for x, y in ((R-3.5, 4.5), (R-6, 8)): tien('vangdu', x, y, [(1.5, 2.2), (.1, 2.9), (0, 2.95)], 8); ong('xam', (x, y, 0), (x, y, 2.3), .04, 5)
-for y in (11.5, 15.5): ghe_da(R+1.9, y, 0, 1.6)
+box('toi', R-1.9, -14.5, 3.0, 3.2, 8.4, .25, True); [box('do', R-.8, y, 0, .3, .3, 4.6) for y in (-12.6, -9.8)]; box('do', R-.8, -11.2, 4.3, .3, 3.1, .35, True); [cot('xam', x, y, 0, 3.0, .08, 'xam', 6) for x in (R-3.1, R-.7) for y in (-18.4, -13.2)]
+for x, y in ((R-1.9, 4.5), (R-1.9, 8)): tien('vangdu', x, y, [(1.5, 2.2), (.1, 2.9), (0, 2.95)], 8); ong('xam', (x, y, 0), (x, y, 2.3), .04, 5)
+for y in (11.5, 15.5): ghe_da(R+.9, y, 0, 1.6)
 for i, y in enumerate((-16.5, 0, 12)): chau(R-1.6, y, 0, 1.0)
 xuat('buuDien', {**CAY, 'kem': '#efe6d0', 'kemxam': '#dcd6c8', 'tan': '#d9bd86', 'nau': '#a98a72', 'rang': '#cfc6b0', 'kinhxanh': '#5fae8d', 'khunglam': '#3e8468', 'kinhtoi': '#3a3f42', 'mai': '#9a968d', 'do': '#c4322c', 'xanhduong': '#1e4c94', 'xanhbien': '#1f78c8', 'trang': '#f2efe6', 'xam': '#a7abad', 'gachnau': '#8a5b48', 'dadam': '#5b544c', 'da': '#c9c2b4', 'san': '#aea69b', 'vangdu': '#ecc35c'}, 1536,
      {'kem': 'tuong', 'kemxam': 'tuong', 'tan': 'tuong', 'gachnau': 'gach', 'san': 'gach'}, nhin=[((48, -36, 2.2), (4, -2, 8)), ((46, 10, 2.2), (8, 0, 6)), ((52, -40, 40), (-10, 5, 6))])

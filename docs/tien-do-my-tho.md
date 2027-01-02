@@ -16,6 +16,9 @@ Mô hình dựng theo ảnh tham khảo, không dán ảnh Google, Facebook hay 
 - Sửa lỗi công trình bị vẽ hai lần khi mô hình chi tiết tải xong trước bản thô.
 - Mô hình Blender tự mờ đi khi nằm giữa máy quay và người lái.
 
+- Game: khu chạy xe mở ra tới đường 30/4 (680 × 750 m, trước 520 × 520 m), thêm trụ sở, ngân hàng, bưu điện, nhà cổ, rạp Định Tường và ba điểm đón trả. Đổi nén Gzip sang Brotli: cả game còn 27 MiB, trước 30 MiB.
+- Sửa xe buýt đứng chắn ngã tư khi người chơi áp vào hông xe; sửa hàng rào bưu điện lấn ra lòng đường.
+
 | Nơi | Trước | Sau |
 |---|---|---|
 | Trụ sở 30/4 | ![](anh/truoc-tru-so-30-4.jpg) | ![](anh/sau-tru-so-30-4.jpg) |
@@ -60,6 +63,7 @@ blender -b -P tools/blender/nha_co_30_4.py
 blender -b -P tools/blender/rap_dinh_tuong.py
 node tools/nen_cong_trinh.mjs          # sau khi dựng lại mô hình
 node tools/cay_duong.mjs               # hàng cây
+node tools/unity/cong_trinh.mjs        # công trình 30/4 cho game (sau nen_cong_trinh.mjs)
 node tools/unity/xuat_khu_pho.mjs      # dữ liệu khu phố cho game và web
 sh unity/anh.sh Dung.TatCa             # dựng game
 node build.mjs                         # dựng web
@@ -72,10 +76,9 @@ node build.mjs                         # dựng web
 
 ## Còn lại
 - Bảo tàng: chưa tìm được ảnh mở để so. Nhà vàng cũ cạnh Cầu Quay và đài truyền hình: có ảnh nhưng chưa xác định được vị trí. Các điểm khác trong danh sách chưa so lại.
-- Trụ sở, ngân hàng, bưu điện mới chỉ có trên bản đồ web; game chưa xuất lại.
-- Rạp Định Tường và nhà cổ chỉ có trên bản đồ web; trong game hai chỗ này nằm ngoài khu chạy xe, vẫn là nền xa.
-- Xe tự lái trong game còn va quẹt xe khác ở ngã tư.
-- `web.data.unityweb` sát giới hạn một tệp; muốn thêm đồ vào game phải giảm bớt chỗ khác.
+- Xe tự lái trong game còn va quẹt xe khác (3 lần trong trọn ca 5 chuyến, hạt giống 7).
+- Vỉa hè và vạch kẻ đường 30/4 trong game lấy như bản đồ web, chưa đối chiếu ảnh.
+- `web.data.unityweb` nặng 23 MiB, giới hạn một tệp của Cloudflare là 25 MiB.
 - Chưa thử trên điện thoại thật.
 
 ## Mức giống thật

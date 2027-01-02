@@ -36,7 +36,7 @@ public class GiaoThong:MonoBehaviour{
         if(con<16+x.dai&&Bac(n)>2){muon=Mathf.Min(muon,3.4f+Mathf.Max(0,con-x.dai)*.32f);
           if(con<9+x.dai&&x.nut!=n){if(giu.TryGetValue(n,out var g)&&g.x!=x&&g.x.d!=null&&T-g.t<9)muon=Mathf.Min(muon,Mathf.Max(0,(con-x.dai-3.6f)*.9f));else{Tha(x);giu[n]=(x,T);x.nut=n;}}}
         foreach(var y in ds)if(y!=x&&y.d!=null&&y.t.gameObject.activeSelf)muon=Mathf.Min(muon,Truoc(x,f,y.p,y.r,y.dai,y.v,y.h));if(choi)muon=Mathf.Min(muon,Truoc(x,f,me.p,.4f,1,me.v,me.h));
-        if(muon<.3f){x.cho+=dt;if(x.cho>12&&(x.p-me.p).sqrMagnitude>900){x.cho=0;Moi(x,me.p,70);continue;}}else x.cho=0;}
+        if(x.v<.4f){x.cho+=dt;if(x.cho>12&&(x.p-me.p).sqrMagnitude>(x.cho>25?144:900)){x.cho=0;Moi(x,me.p,70);continue;}}else x.cho=Mathf.Max(0,x.cho-3*dt);}
       x.v=Mathf.MoveTowards(x.v,muon,(muon<x.v?8:2.4f)*dt);x.s+=x.v*x.chieu*dt;if(x.s<0||x.s>x.d.dai){Re(x);if(x.d==null)continue;}
       var q=Dich(x,out float hh);float lech=(q-x.p).magnitude;x.p=Vector2.MoveTowards(x.p,q,((sang?1.5f:0)+x.v*1.35f+.05f)*dt+(lech>4?lech*dt*Mathf.Min(1,x.v):0));
       if(sang){Vector2 g=new(Mathf.Sin(hh),-Mathf.Cos(hh));g*=Mathf.Sign(x.muonBen-x.ben+1e-5f*x.muonBen);hh=Mathf.Atan2(g.y,g.x);}
@@ -45,8 +45,9 @@ public class GiaoThong:MonoBehaviour{
       x.t.SetPositionAndRotation(KhuPho.U(x.p,cao+.04f),KhuPho.Q(x.h)*Quaternion.Euler(x.oto||x.bo?0:-Mathf.Clamp(dh*x.v*.03f,-7,7),0,doc));if(x.bx)x.bx.Buoc(x.v,Mathf.Clamp(dh*.8f,-24,24),dt);
       if(x.bo){x.pha+=(sang?1.25f:x.v)*dt/1.35f;x.m.sharedMesh=buoc[x.mau*moiNguoi+(int)(Mathf.Repeat(x.pha,1)*moiNguoi)%moiNguoi];}
       // va chạm với xe người chơi: thân ô tô là hộp bo tròn theo đúng chiều dài
-      if(choi&&Mathf.Abs(cao-me.z)<1.5f){f=new(Mathf.Cos(x.h),Mathf.Sin(x.h));float L=Mathf.Max(0,x.dai-x.r);Vector2 c=x.p+f*Mathf.Clamp(Vector2.Dot(me.p-x.p,f),-L,L),n=me.p-c;float d=n.magnitude;if(d<x.r+.42f&&d>.01f){n/=d;me.p=c+n*(x.r+.43f);float vao=-Vector2.Dot(n,new Vector2(Mathf.Cos(me.h),Mathf.Sin(me.h))*me.v)+Vector2.Dot(n,f)*x.v;if(vao>2.2f)me.Day(n,vao/10);else me.v*=.6f;x.v*=.3f;}}}}
+      if(choi&&Mathf.Abs(cao-me.z)<1.5f){f=new(Mathf.Cos(x.h),Mathf.Sin(x.h));float L=Mathf.Max(0,x.dai-x.r);Vector2 c=x.p+f*Mathf.Clamp(Vector2.Dot(me.p-x.p,f),-L,L),n=me.p-c;float d=n.magnitude;if(d<x.r+.42f&&d>.01f){n/=d;me.p=c+n*(x.r+.43f);float vao=-Vector2.Dot(n,new Vector2(Mathf.Cos(me.h),Mathf.Sin(me.h))*me.v)+Vector2.Dot(n,f)*x.v;if(vao>2.2f)me.Day(n,vao/10);else me.v*=.6f;if(Vector2.Dot(n,f)>.6f)x.v*=.3f;}}}}
   static float Truoc(X x,Vector2 f,Vector2 p,float r,float dai,float v,float h){Vector2 d=p-x.p;float t=Vector2.Dot(d,f);if(t<0||t>26)return 99;float c=Mathf.Cos(h-x.h),s=Mathf.Abs(Mathf.Sin(h-x.h)),doc=Mathf.Abs(c)*dai+s*r,ngang=Mathf.Abs(c)*r+s*dai,n=Mathf.Abs(d.x*f.y-d.y*f.x);if(n>x.r+ngang+.2f)return 99;
+    if(t<x.dai&&n>x.r+.2f)return 99; // đang ở bên hông, không nằm trên lối đi: cứ chạy tiếp, xe kia mới là bên phải chờ
     if(c<-.5f&&n>x.r*.5f)return 99; // xe ngược chiều lệch hẳn sang bên: không phải xe phía trước
     return Mathf.Max(0,(t-x.dai-doc-1.1f)*.9f+Mathf.Max(0,v*c)*.75f);}
   /// kiểm tra: số cặp xe đang đè lên nhau và số xe lấn khối nhà
